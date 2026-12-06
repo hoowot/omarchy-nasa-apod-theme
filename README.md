@@ -89,7 +89,10 @@ script:
    (YouTube or Vimeo), the wallpaper stays as it is, because the only
    picture NASA publishes for those is a screenshot of the video player. The
    bar still shows the title, and clicking it opens the video. Days with a
-   native video use the still frame NASA publishes, which is a clean image.
+   native video use the still frame NASA publishes, which is a clean image,
+   unless that frame is too small to use as a wallpaper (under 50 KB, often
+   only a few hundred pixels across). Then the wallpaper also stays as it is,
+   and the bar shows the title as on an embedded-video day.
 3. Runs `bin/apod-palette.py`, which quantizes the image with ImageMagick and
    writes `colors.toml`. The background comes from the most common color, the
    accent from the most saturated color that contrasts with it, and the

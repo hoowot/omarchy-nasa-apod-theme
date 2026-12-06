@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "hoowot.nasa-apod-theme",
   "name": "NASA APOD Wallpaper & Theme",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": "hoowot",
   "license": "MIT",
   "description": "Sets NASA's Astronomy Picture of the Day as your wallpaper every day and themes your workstation to match it, with today's title in the bar. Right-click the widget to start using the theme.",

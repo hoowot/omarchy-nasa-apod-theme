@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.2 — 2026-12-06
+
+- Fixed days when APOD is a native video whose still frame is too small to
+  use as a wallpaper. The plugin kept the current wallpaper, as before, but
+  didn't record the day, so the bar kept showing the previous day's title
+  and the script downloaded the feed and the frame again every hour,
+  logging the same error each time. These days are now handled like
+  embedded-video days: the wallpaper stays, the bar shows today's title with
+  a tooltip saying it's a video, and the plugin waits for the next picture.
+
 ## 1.1.1 — 2026-10-23
 
 - The plugin no longer switches your theme on its own by default.

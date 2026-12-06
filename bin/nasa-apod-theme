@@ -97,7 +97,8 @@ feed=$(curl "${feed_proto[@]}" -fsSL --max-time 60 --max-filesize 10000000 "$FEE
 # Days whose main media is an embedded player (a YouTube or Vimeo <iframe>)
 # carry a screenshot of that player in hdurl, play button and logos
 # included, so those count as "embed" and are skipped. Native <video> days
-# carry a clean still frame and are used like any other picture.
+# count as "video": they carry a clean still frame, which is used like any
+# other picture unless it's too small (see the size check below).
 #
 # Everything in the feed is untrusted: the image URL must be HTTPS on NASA's
 # asset host, the link must be an HTTPS science.nasa.gov page (otherwise it's
@@ -130,7 +131,8 @@ if not on_host(link, "science.nasa.gov"):
     link = ""
 title = " ".join("".join(c for c in item.findtext("title") if c.isprintable() or c.isspace()).split())[:200]
 date = parsedate_to_datetime(item.findtext("pubDate")).astimezone(ZoneInfo("America/New_York")).date()
-media = "embed" if "<iframe" in (item.findtext(CONTENT) or "").lower() else "image"
+content = (item.findtext(CONTENT) or "").lower()
+media = "embed" if "<iframe" in content else "video" if "<video" in content else "image"
 for value in (date.isoformat(), title, link, media, orig, hd):
     print(value)
 ' <<<"$feed" 2>>"$LOG"); then
@@ -238,8 +240,23 @@ fi
 # A real APOD is hundreds of KB or more. Anything this small is a
 # placeholder (the old API served a 9 KB NASA logo for weeks), so keep the
 # current theme rather than apply it.
+#
+# On a native-video day a small file is the real still frame, just a tiny
+# one (often a few hundred pixels across), and it won't get bigger later in
+# the day. Treat it like an embedded-video day: keep the wallpaper, record
+# today's title so the bar shows it, and stop checking until tomorrow.
+# "embed" in the state file is what tells the widget the wallpaper was left
+# unchanged because today's APOD is a video.
 size=$(stat -c %s "$download")
 if ((size < 50000)); then
+  if [[ "$media" == "video" ]]; then
+    if ! already_done; then
+      log "today's APOD ($apod_date: $title) is a video with only a small still frame ($size bytes) — keeping current wallpaper"
+      media="embed"
+      write_state
+    fi
+    exit 0
+  fi
   log "downloaded image is suspiciously small ($size bytes) — keeping current theme"
   exit 1
 fi
