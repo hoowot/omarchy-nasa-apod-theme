@@ -4,7 +4,7 @@
 #   apod-palette.py <image> <colors.toml>
 #
 # Quantizes the image to 16 colors with ImageMagick, takes the most common
-# color as the background, the most saturated color that contrasts with it
+# color (darkened) as the background of an always-dark theme, the most saturated color that contrasts with it
 # as the accent, and fills the named ANSI colors from image hues where the
 # image has one close enough (otherwise from the accent's saturation).
 import sys, subprocess, colorsys, re
@@ -83,8 +83,10 @@ def main():
         h, s, l = rgb_to_hsl(hex_to_rgb(hexcode))
         palette.append({"hex": hexcode, "h": h, "s": s, "l": l, "weight": count / total})
 
-    avg_l = sum(p["l"] * p["weight"] for p in palette)
-    mode = "dark" if avg_l < 0.5 else "light"
+    # Always dark: a bright picture used to flip the whole desktop to a
+    # near-white light theme. The background is still tinted from the
+    # picture's dominant hue, just kept dark.
+    mode = "dark"
 
     bg = palette[0]
     bg_l = clamp(bg["l"], 0.08, 0.22) if mode == "dark" else clamp(bg["l"], 0.85, 0.97)

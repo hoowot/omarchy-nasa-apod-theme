@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 — 2026-12-18
+
+- The generated theme is now always dark. Before, a bright picture switched
+  it to a light theme with a near-white background on everything. The
+  background is still tinted from the picture's main color.
+
 ## 1.1.2 — 2026-12-06
 
 - Fixed days when APOD is a native video whose still frame is too small to
