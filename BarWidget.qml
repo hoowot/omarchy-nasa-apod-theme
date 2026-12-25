@@ -160,7 +160,7 @@ BarWidget {
     fontSize: Style.font.caption
     horizontalMargin: 6
     tooltipText: root.apodTitle === ""
-      ? "NASA APOD: waiting for today's picture"
+      ? "APOD: waiting for today's picture"
       : root.apodTitle + (root.apodDate !== "" ? " (" + root.apodDate + ")" : "")
         + (root.apodIsVideo ? "\nToday's APOD is a video, so the wallpaper is unchanged" : "")
         + (root.linkIsSafe ? "\nClick to " + (root.apodIsVideo ? "watch" : "open") + " on science.nasa.gov" : "")

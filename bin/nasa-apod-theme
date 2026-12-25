@@ -188,8 +188,8 @@ notify_ready_once() {
   [[ -e "$NOTIFIED_MARKER" ]] && return 0
   local image_uri
   image_uri=$(python3 -I -c 'import sys, pathlib; print(pathlib.Path(sys.argv[1]).as_uri())' "$bg_file")
-  if omarchy notification send --app-name "NASA APOD" -u normal -t 30000 --image "$image_uri" \
-    "NASA APOD theme is ready" \
+  if omarchy notification send --app-name "APOD Wallpaper" -u normal -t 30000 --image "$image_uri" \
+    "APOD theme is ready" \
     "Click here, or right-click 🔭 in the bar, to use today's picture as your theme." \
     --exec omarchy theme set "$THEME_NAME" >>"$LOG" 2>&1; then
     touch "$NOTIFIED_MARKER"

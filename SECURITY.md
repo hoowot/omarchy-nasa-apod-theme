@@ -2,8 +2,8 @@
 
 ## No support commitment
 
-NASA APOD Wallpaper & Theme is a personal hobby project, shared in case it's
-useful. It is provided "as is", without warranty of any kind. See
+Wallpaper & Theme from NASA's APOD is a personal hobby project, shared in
+case it's useful. It is provided "as is", without warranty of any kind. See
 [`LICENSE`](LICENSE).
 
 There is **no commitment** of any kind to:

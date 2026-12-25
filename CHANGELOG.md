@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.4 — 2026-12-24
+
+- Renamed the plugin to "Wallpaper & Theme from NASA's APOD", so its name
+  describes where the pictures come from and doesn't read like a NASA
+  product. The plugin ID, the repository and the `nasa-apod` theme keep
+  their names, so updates work as before.
+- The README now says that the MIT license covers the project's code, not
+  the pictures.
+
 ## 1.1.3 — 2026-12-18
 
 - The generated theme is now always dark. Before, a bright picture switched

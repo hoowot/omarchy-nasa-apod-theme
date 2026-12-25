@@ -1,7 +1,7 @@
 # Contributing
 
-Thanks for helping improve NASA APOD Wallpaper & Theme. This repository is
-**public**: anything committed, including git metadata, can be copied,
+Thanks for helping improve Wallpaper & Theme from NASA's APOD. This repository
+is **public**: anything committed, including git metadata, can be copied,
 cached, and indexed permanently, even if it's later deleted. These
 guidelines help keep personal information and secrets out of it, and keep
 the plugin's behavior predictable.

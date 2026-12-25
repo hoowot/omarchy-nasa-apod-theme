@@ -1,4 +1,4 @@
-# NASA APOD Wallpaper & Theme for Omarchy
+# Wallpaper & Theme from NASA's APOD, for Omarchy
 
 An [Omarchy](https://omarchy.org) shell plugin that sets NASA's
 [Astronomy Picture of the Day](https://science.nasa.gov/apod/) as your
@@ -34,7 +34,7 @@ that it's ready.
 Do any one of these:
 
 - **Right-click 🔭** in the bar.
-- **Click the "NASA APOD theme is ready" notification.**
+- **Click the "APOD theme is ready" notification.**
 - **Pick "Nasa Apod"** in the theme switcher (`omarchy theme switcher`).
 
 That switches your wallpaper, and your terminal, bar, window borders and
