@@ -18,6 +18,8 @@ No API key needed.
 
 This is a community project. It is not affiliated with or endorsed by NASA.
 
+[See the announcement on X](https://x.com/hoowot/status/2136257390119178625).
+
 ## Install
 
 ```bash
