@@ -198,6 +198,9 @@ the plugin generates from that picture.
 
 [MIT](LICENSE)
 
+The MIT license covers this project's code. It doesn't cover the picture in
+`preview.png` or any APOD picture, which belong to the people credited.
+
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). Please read it before opening a
